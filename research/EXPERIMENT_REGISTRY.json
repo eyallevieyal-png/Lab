@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-11-28T15:39:14Z",
-  "repo_head_when_generated": "9556eba",
+  "generated_utc": "2026-11-28T18:28:01Z",
+  "repo_head_when_generated": "cb76ec9",
   "classes": {
-    "validated_simulation": 14,
-    "theoretical": 3,
+    "validated_simulation": 16,
+    "theoretical": 4,
     "preliminary_hardware": 3,
     "superseded": 2,
     "unverified_hypothesis": 5
@@ -530,6 +530,114 @@
       "validation_status": "held-out seeds 0-19",
       "reproduce": "python -X utf8 experiments/h17_accuracy_sweep.py --confirm",
       "notes": "Medium accuracy (0.3, 0.5) at load 0.75: the fixed gate beats the best static threshold in hindsight (-373 +- 74 and -523 +- 158 ms P99); ties at load 0.5; loses at accuracy 0.7, load 0.5 (+9.6 +- 3.5). At load 0.75 the link is overloaded: absolute P99 depends on run length."
+    },
+    {
+      "id": "EXP-H17-BE-001",
+      "title": "H17 step 3: analytic break-even accuracy vs the engine's empirical break-even (load 0 / 0.25 / 0.5)",
+      "hypothesis": "H17",
+      "class": "validated_simulation",
+      "also": [
+        "simulated"
+      ],
+      "script": "experiments/h17_breakeven_vs_engine.py",
+      "outputs": [
+        {
+          "path": "experiments/results/h17_breakeven_vs_engine.json",
+          "sha256": "ce43a3c688c65b5ee6097c255aa9c76d5edd35c1a7a9f92a8aed63cb9c9119ab",
+          "exists": true
+        }
+      ],
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "runs": 1080,
+      "validation_status": "tuning seeds; predictions P1 (confirmed) and P2 (rejected) written before the run, P3 (not supported) added post hoc and labelled so",
+      "reproduce": "python -X utf8 experiments/h17_breakeven_vs_engine.py",
+      "notes": "Analytic 0.24 / 0.36 / 0.71 vs empirical stall 0 / 0 / 0.17: the model is too pessimistic at every load."
+    },
+    {
+      "id": "EXP-H17-MODEL-001",
+      "title": "H17 step 4: model variants (own traffic queueing vs background-only wait)",
+      "hypothesis": "H17",
+      "class": "theoretical",
+      "also": [
+        "simulated"
+      ],
+      "script": "experiments/h17_model_variants.py",
+      "outputs": [
+        {
+          "path": "experiments/results/h17_model_variants.json",
+          "sha256": "7b239024793cc387340a981cecfe40e8de71805d5b2e0801f334b999a3caddcb",
+          "exists": true
+        }
+      ],
+      "seeds": null,
+      "runs": null,
+      "validation_status": "fitted on the same seeds as EXP-H17-BE-001: a diagnosis, not a confirmation; the pre-registered prediction (gap <= 0.15 at every u) FAILED narrowly (0.16 at u = 0.5)",
+      "reproduce": "python -X utf8 experiments/h17_model_variants.py",
+      "notes": ""
+    },
+    {
+      "id": "EXP-H17-RUNLEN-001",
+      "title": "H17: heavy-load cell at 750 / 1500 / 3000 requests",
+      "hypothesis": "H17",
+      "class": "validated_simulation",
+      "also": [
+        "simulated"
+      ],
+      "script": "experiments/h17_runlength.py",
+      "outputs": [
+        {
+          "path": "experiments/results/h17_runlength.json",
+          "sha256": "c85cfb90d5b225b3ccefa1d331e980886aff10bb55f52735421a1cd0af1b84e7",
+          "exists": true
+        }
+      ],
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "runs": 360,
+      "validation_status": "tuning seeds; both pre-registered predictions held",
+      "reproduce": "python -X utf8 experiments/h17_runlength.py",
+      "notes": "P99 grows with run length for every policy (overload transient); the v2 gate's advantage over the best static threshold grows with it."
     },
     {
       "id": "EXP-H16-DECAY-001",

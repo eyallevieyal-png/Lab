@@ -14,7 +14,7 @@ On the "72-Run Results" page, label every number "superseded (pre-audit simulato
 
 ## 2. Research status block (Home)
 
-- EXPERIMENTAL STATUS: change "Planned — simulator in design" to "Simulator audited and fixed (140 tests); 22 Lean 4 theorems (library builds); first GPU measurement on one free-tier Tesla T4"
+- EXPERIMENTAL STATUS: change "Planned — simulator in design" to "Simulator audited and fixed (143 tests); 22 Lean 4 theorems (library builds); first GPU measurement on one free-tier Tesla T4"
 - INTEGRITY: "Every claim is labelled proved / simulated / computed from specs / measured / assumed"
 - LATEST DISCOVERY (replace text), dated 2026-11-28:
   "The first version of our simulator was wrong, and fixing it changed the conclusions. In the corrected work: (1) single-stream decode is memory-bound by 50-300x on H100 specs, but prefill becomes compute-bound at about 300 tokens, so the 'compute-memory inversion' (H6) holds per phase, not globally; (2) for prefetching an offloaded KV cache there is a closed-form accuracy threshold p* = (u + gamma) / (1 + u), proved in Lean 4; (3) for mixture-of-experts, the batch size where decode becomes compute-bound is about (total / active parameters) times that of a dense model (9.9x for Qwen3-30B-A3B, 3.7x for Mixtral-8x7B, computed, assuming uniform routing); (4) first GPU measurement (one free Colab Tesla T4 run): the roofline predicts the compute/memory crossover within the resolution of the batch grid, is about 1.4x optimistic in the memory-bound regime, and decode attention time grows in proportion to KV bytes."

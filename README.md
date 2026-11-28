@@ -35,7 +35,7 @@ Integrity rule: every claim carries one label (below). Research integrity is mor
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt            # pytest, numpy
-.venv/Scripts/python -m pytest -q                                   # 140 tests
+.venv/Scripts/python -m pytest -q                                   # 143 tests
 .venv/Scripts/python -X utf8 -m research.validation.verify_simulator_fixes   # the 8 defects, checked in the current execution path
 .venv/Scripts/python -X utf8 -m research.pipeline.make_results_summary       # regenerates results_summary.json
 .venv/Scripts/python -X utf8 -m orchestrator.bench                  # policy comparison, 20 seeds, about 3-5 minutes

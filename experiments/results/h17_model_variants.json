@@ -1,0 +1,32 @@
+{
+ "experiment": "H17 model variants",
+ "evidence_class": "simulated + analytic",
+ "prediction": "B within 0.15 of empirical stall break-even at every u; A not",
+ "loads": {
+  "0.0": {
+   "analytic_A": 0.243072509765625,
+   "analytic_B": 0.019989013671875,
+   "empirical_stall": 0.0,
+   "empirical_latency": 0.0,
+   "empirical_p99": 0.18244266602365183,
+   "abs_gap_B_vs_stall": 0.019989013671875
+  },
+  "0.25": {
+   "analytic_A": 0.363250732421875,
+   "analytic_B": 0.017120361328125,
+   "empirical_stall": 0.0,
+   "empirical_latency": 0.12149461838838413,
+   "empirical_p99": 0.1888593479538598,
+   "abs_gap_B_vs_stall": 0.017120361328125
+  },
+  "0.5": {
+   "analytic_A": 0.707916259765625,
+   "analytic_B": 0.013336181640625,
+   "empirical_stall": 0.1730148283264339,
+   "empirical_latency": 0.2772916503476447,
+   "empirical_p99": 0.325439133054535,
+   "abs_gap_B_vs_stall": 0.1596786466858089
+  }
+ },
+ "prediction_held": false
+}
