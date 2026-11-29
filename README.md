@@ -4,6 +4,7 @@
 
 Research thesis: *Adaptive AI Infrastructure: predictive orchestration of compute, memory and data movement in low-bit LLM inference.*
 Integrity rule: every claim carries one label (below). Research integrity is more important than impressive numbers.
+Project site: https://memory-frontier-labs.base44.app/ (summary for a general audience; this repository is the source of truth).
 
 ## Evidence classes (used in `research/EXPERIMENT_REGISTRY.json`)
 
