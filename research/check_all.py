@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DETERMINISTIC = ["h6_calibrated", "h6_sensitivity", "h6_moe", "h13_kv_prefetch", "h13_sim_vs_formula", "h13_analytic_vs_sim"]
 SKIPPED = {"h13_trace_background / h13_online_controller": "need the external BurstGPT CSV", "measure_gpu / measure_roofline": "hardware timings",
-           "orchestrator.bench and the h16/h17 sweeps": "minutes each; run them explicitly"}
+           "orchestrator.bench, the h16/h17 sweeps and lfu_baseline": "minutes each; run them explicitly"}
 
 
 def sha(path: str) -> str:

@@ -17,7 +17,7 @@ Rule: no large experiment starts until its design below is reviewed and the chea
 
 ## H16: adaptive memory placement
 - **Hypothesis:** placing and evicting by predicted reuse and transfer cost lowers latency versus an LRU waterfall.
-- **Baseline:** `lru_demand`. **Also compare:** LFU, ARC-style, and `adaptive` with each component ablated (eviction only, demotion only).
+- **Baseline:** `lru_demand`. **Also compare:** LFU (done, post hoc: EXP-LFU-001, `experiments/lfu_baseline.py`), ARC-style (not run), and `adaptive` with each component ablated (eviction only, demotion only).
 - **Independent variables:** workload (agentic_loop, zipf, uniform, phase_shift, plus a trace with measured reuse), score decay constant (0.9-0.995), HBM/DRAM capacity ratio, tier bandwidth ratios.
 - **Dependent:** mean and P99 latency, HBM block hit rate, bytes moved. **Control:** arrivals, trace, predictor, tier parameters (common random numbers per seed).
 - **Repetitions:** 30 seeds per cell. **Statistics:** paired difference vs baseline, 95% CI (t), Holm correction across cells.

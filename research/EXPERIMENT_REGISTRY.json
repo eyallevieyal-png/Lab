@@ -2,7 +2,7 @@
   "generated_utc": "2026-11-28T18:28:01Z",
   "repo_head_when_generated": "cb76ec9",
   "classes": {
-    "validated_simulation": 16,
+    "validated_simulation": 17,
     "theoretical": 4,
     "preliminary_hardware": 3,
     "superseded": 2,
@@ -681,6 +681,49 @@
       "validation_status": "tuning seeds; the eviction/demotion ablation is part of the same script and stored under `ablation`; adaptive_v2 was then judged on held-out seeds in EXP-ORCH-001",
       "reproduce": "python -X utf8 experiments/h16_decay_sweep.py",
       "notes": "The phase_shift regression comes from the cold-to-slower-tier demotion rule, not from score eviction; slow decay worsens it."
+    },
+    {
+      "id": "EXP-LFU-001",
+      "title": "LFU baseline: how much of the orchestrator's gain is frequency eviction (post hoc)",
+      "hypothesis": "H16",
+      "class": "validated_simulation",
+      "also": [
+        "simulated"
+      ],
+      "script": "experiments/lfu_baseline.py",
+      "outputs": [
+        {
+          "path": "experiments/results/lfu_baseline.json",
+          "sha256": "6b6bcdb85998ca38afc525e4f994139ae9e2bc6f0cae6fc8b2ab3fdc9b734936",
+          "exists": true
+        }
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "runs": 960,
+      "validation_status": "post hoc, not pre-registered (prompted by a public comment); no tuned parameter; the numbers for the repository's own policies match EXP-ORCH-001; tests/test_lfu_baseline.py",
+      "reproduce": "python -X utf8 experiments/lfu_baseline.py",
+      "notes": "Aging LFU alone reproduces the Zipf gain of adaptive_v2 and its regressions; it does nothing on agentic_loop, where the static prefetch rule wins. The Zipf gain is a frequency-eviction gain."
     },
     {
       "id": "PROOF-LEAN-001",
