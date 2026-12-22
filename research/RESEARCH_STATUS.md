@@ -1,4 +1,4 @@
-# Research status (2026-11-28)
+# Research status (2026-12-22)
 
 The single page that says what can be relied on today. Every line has an evidence class (see `README.md`). Source of truth for individual results: `EXPERIMENT_REGISTRY.json`.
 
@@ -14,6 +14,7 @@ The single page that says what can be relied on today. Every line has an evidenc
 | MoE crossover ratios 9.9x (Qwen3-30B-A3B) and 3.7x (Mixtral-8x7B) | **theoretical estimate** + reproduced | EXP-H6-MOE-001 | uniform routing, 8-position speculative verification, context 512, bf16. Not measured |
 | Laptop CPU roofline: ratio 0.94 at B=1, 0.97-1.08 at B>=256, 3.3-3.7x slower between | preliminary_hardware | EXP-HW-CPU-001 | one machine |
 | T4: 276 GB/s, 24.9 fp16 TFLOPS, roofline about 1.4x optimistic when memory-bound, crossover predicted 92 vs measured 64-128, Colab host link about 1.0-2.1 GB/s | preliminary_hardware | EXP-HW-T4-001 | **one run**, one Colab session; not an H100 and not a spec |
+| Lightning T4 (2026-12-22): host link 6.26 GB/s H2D / 6.60 D2H (pinned, 256 MiB, 30 reps; Gen3 x8 under load), compute slowdown 6.6 % during a concurrent copy, B=1 matvec proxy 217 GB/s (0.68 of an assumed 320 GB/s peak; one-layer proxy, not the full model), vLLM hit/miss TTFT ratio 0.051 (Qwen2.5-1.5B, 2048-token prefix, n=10) | preliminary_hardware | `research/results/t4_lightning_2026-12-22/` (NOTES.md, report, raw archive) (not yet in `EXPERIMENT_REGISTRY.json`) | one T4, one session; model deviates from the plan (Llama-8B does not fit); **per-workload H-HIT NOT established**: the client parsed `cached_tokens` as 0 and the working set (about 0.9 GiB of KV) was far below the KV pool, so no eviction pressure. Not H100 evidence |
 
 ## 2. Not trustworthy / archived
 - Everything from the first simulator (commit `feca1e6`), including the old `results_summary.json`: `archive/`, **superseded**.
@@ -66,6 +67,7 @@ Reading it honestly:
 - **H100-class GPU** (not free): serving benchmark, real prefill/decode/TTFT/P99, energy, interference. Plan: `HARDWARE_VALIDATION_PLAN.md`.
 - **CXL-capable server:** any claim about CXL placement. Until then CXL is a modelled tier.
 - **Real KV-reuse / MoE routing traces:** H18 and a fair test of H16/H17 on real workloads.
+- **H-HIT (per-workload prefix-cache hit rate under eviction pressure):** `experiments/vllm_hit_probe.py` (see `experiments/VLLM_HIT_PROBE.md`) and the all-in-one `experiments/gpu_full_check.py` (link, roofline, vLLM probe on one GPU). Written, **not yet run on any GPU**; an H200 run is being arranged. Predictions to be checked, written before the run: H2D link at least 38.4 GB/s on PCIe Gen5 (0.6 x 64); B=1 roofline ratio in 0.55-0.95; H200 has H100-class compute with more, faster memory, so it does not test the H100 compute knee exactly.
 - **A free Colab/Kaggle session by the owner:** T4 repeats (`experiments/run_gpu_repeats.py`), the cheapest way to strengthen the only hardware evidence.
 
 ## 7. New research opportunities that emerged
@@ -73,4 +75,4 @@ Reading it honestly:
 1. A theorem-derived gate lost to a trivial threshold for three identifiable reasons, and wins only in a narrow regime (medium accuracy, heavy load): a concrete, checkable lesson about using closed-form thresholds online. Worth testing on real traces before saying anything outside this simulator.
 2. Predictor quality is the bottleneck (clairvoyant bound vs realisable): learned or semantic predictors for agentic/tool-call sessions.
 3. Placement policies need change detection (phase shifts); adaptive decay.
-4. The gap between the T4 host link in Colab (about 1-2 GB/s) and the assumed PCIe Gen5 (64 GB/s): link bandwidth dominates every conclusion about prefetch; measuring it on real servers is the highest-leverage hardware fact.
+4. The gap between the T4 host link in Colab (about 1-2 GB/s; 6.3 GB/s on a Lightning T4 host, Gen3 x8) and the assumed PCIe Gen5 (64 GB/s): link bandwidth dominates every conclusion about prefetch; measuring it on real servers is the highest-leverage hardware fact.
