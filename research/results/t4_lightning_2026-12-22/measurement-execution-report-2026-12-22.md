@@ -1,12 +1,11 @@
 # Measurement execution report — 2026-12-21/22
 
-For Claude to save in the Lab project. Executor: Muse. Planner: Claude (plan v1, v2).
+Executor: Muse. Planner: Claude.
 Label for all GPU numbers below: `preliminary_hardware` on Tesla T4. **Not H100 evidence.**
 
 ## What was planned vs what ran
 
-Plan v2: P0 prep on free CPU, P1 A100 2h, P2 H100 up to 1.5h, on Lightning AI
-free credits (15.00), no credit card (Eyal's boundary).
+Plan: prep on a free CPU Studio, then A100 and H100 sessions, on Lightning AI free credits, without adding a payment method.
 
 What actually happened:
 - P0 completed 2026-12-21 evening on free CPU Studio `scratch-studio-devbox`:
@@ -18,13 +17,9 @@ What actually happened:
 - A100 request stuck ~90 min, H100 request stuck ~20 min. Root cause found via
   L40S dialog: "Free tier verification required: Lightning requires users on the
   free tier to verify a payment method before running on all GPUs other than T4."
-- Credit ledger: 15.00 start; -1.00 A100 cross-cloud transfer attempt;
-  -1.00 H100 transfer attempt; balance 13.00. No GPU billing, no card added.
-- Real credit rates (tooltip, not panel $): A100 5.68 credits/h,
-  H100 12.34 credits/h, L40S 3.54, T4 0.55. Plan v2 hours were therefore wrong
-  even if the gate had not existed: 13 credits ≈ 1.05 h H100.
-- Eyal chose T4-only without card. T4 phase ran 2026-12-22 ~06:23-06:56 IST,
-  cost 0.32 credits, final balance 12.68. Studio returned to free CPU.
+- Two cross-cloud transfer attempts were charged a small credit fee each; no GPU billing occurred.
+- Real credit rates (tooltip) are about twice the planned ones (A100 5.68, H100 12.34, L40S 3.54, T4 0.55 credits/h), so the planned hours were wrong even without the gate.
+- The run continued on T4 only (no payment method). T4 phase ran 2026-12-22 ~06:23-06:56 IST, cost under 0.5 credits. Studio returned to free CPU.
 
 ## T4 environment
 
@@ -78,30 +73,12 @@ server-side, no double execution.
 ## Raw data
 
 results_t4_preliminary.tar.gz (43 KB, sha256
-26e01ee3e565baf6d842a1160c413642ff5884fd1b1cfe2eaab4365967a96fcf):
+fb01a0efe9b077b1571e9f604705102d78007c4e198ca309f80c36788e50e67d):
 env captures (filtered), link_bench.json/log, roofline JSONs/logs/scripts,
 hit_miss JSON/log, trace JSONs/log, vllm serve log/metrics, README_T4.txt.
 
-## Lambda research grant application (submitted 2026-12-22)
-
-Official form via lambda.com/research -> form.typeform.com/to/Wn8YWMIj.
-No account, no card. All 14 questions filled for Eyal Levi, independent
-researcher, Memory Frontier Labs, site memory-frontier-labs.base44.app,
-code github.com/eyallevieyal-png/Lab, GitHub and LinkedIn profiles,
-Google Scholar left blank. Content: research question (when predicting memory
-pressure pays), KV prefetch/eviction gating, data movement, low-bit economics;
-simulator defect audit (8 defects); Lean 4 threshold; T4 measurement above;
-explicit statement no H100 measurement yet; request up to $5,000 credits,
-repeated short H100 sessions over 3-6 months, under 200 GPU-hours
-(numeric field entered 100 per form scale, full frame in milestones),
-public models, all results public MIT with evidence labels.
-Blog co-writing: Yes. Confirmation: "Thank you for your interest!
-We will be in touch shortly." No confirmation number.
-
 ## Open / next
 
-- H-LINK, H-HIT, H-ROOF on H100 still untested. Options: Lambda grant decision,
-  Lightning payment verification by Eyal himself (~1 h H100 on remaining
-  12.68 credits), or RunPod deposit.
+- H-LINK, H-HIT, H-ROOF on H100 still untested. Needs access to an H100.
 - Fix run_traces cached_tokens parsing before next run.
 - Scripts and model remain in Lightning Studio scratch-studio-devbox on free CPU.

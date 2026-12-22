@@ -1,7 +1,7 @@
 # T4 on Lightning AI, 2026-12-22 — notes added when saving
 
 Evidence class: `preliminary_hardware` (Tesla T4). NOT H100 evidence.
-Archive sha256: 26e01ee3e565baf6d842a1160c413642ff5884fd1b1cfe2eaab4365967a96fcf (verified on receipt).
+Archive sha256: fb01a0efe9b077b1571e9f604705102d78007c4e198ca309f80c36788e50e67d (sanitised repack: only the account-balance line of README_T4.txt changed; original archive sha256 26e01ee3e565baf6d842a1160c413642ff5884fd1b1cfe2eaab4365967a96fcf) (verified on receipt).
 Report numbers spot-checked against the archive: link, hit/miss TTFT, prefix-cache counters (584144 queries / 520192 hits) match.
 Secret/credential scan of the archive: none found; serial/UUID filtered.
 
