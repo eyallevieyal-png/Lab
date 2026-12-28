@@ -6,6 +6,26 @@ Research thesis: *Adaptive AI Infrastructure: predictive orchestration of comput
 Integrity rule: every claim carries one label (below). Research integrity is more important than impressive numbers.
 Project site: https://memory-frontier-labs.base44.app/ (summary for a general audience; this repository is the source of truth).
 
+## Background: the research question
+
+LLM serving moves large amounts of data, such as model weights and KV cache blocks, between memory tiers with very different speeds (HBM, DRAM, CXL, NVMe). If the system waits until a request arrives before fetching what it needs, the request stalls. If it **predicts the next request** (which session comes next, and therefore which KV cache blocks will be needed), it can prefetch them ahead of time. A wrong prediction wastes bandwidth and can delay the requests that are actually waiting. The question this project asks is: **when does acting on a prediction pay, and when does it hurt?**
+
+### Why CXL
+
+Compute Express Link (CXL) is an open interconnect standard that runs over the PCIe physical layer and lets a processor access memory on an attached device with ordinary load and store instructions. This makes it possible to expand or pool memory beyond what sits in the server's DIMM slots. CXL memory is typically slower than local DRAM and much faster than reading from NVMe storage, so it is a candidate middle tier for data that inference does not need immediately.
+
+**In this project CXL is a modelled tier with assumed bandwidth and latency.** No CXL hardware was available, and no result here measures CXL behaviour.
+
+### What has been done
+
+1. **Audit of the first simulator** (*reproduced*): 8 defects made its headline results artifacts. They were fixed, covered by tests, and the old results were archived as superseded.
+2. **Prefetch threshold** (*theoretical*, Lean 4): inside an additive cost model, prefetching pays when predictor accuracy exceeds `(u + gamma) / (1 + u)`, where `u` is link utilisation and `gamma` the predictor cost. A queueing simulation agrees up to `u` of about 0.5 and departs above it.
+3. **Next-request prediction and orchestration** (*simulated*, assumed tier parameters): prediction roughly halves P99 latency on a predictable workload and can double it on an unpredictable one when the link is busy. A simple accuracy threshold already prevents that damage. The congestion-aware gate adds value only in a narrow regime (medium accuracy, heavy load). An oracle that knows the next request does far better than any realisable policy, so **predictor quality is the main limit**.
+4. **Memory-bound decode, compute-bound prefill** (*theoretical*, from public specs): the bottleneck differs per phase, for the tested configurations.
+5. **First hardware check** (*preliminary*): one run on a free-tier Colab Tesla T4, where the roofline was about 1.4x optimistic in the memory-bound regime. Not an H100 and not a specification.
+
+**Still missing:** H100-class measurements, any CXL measurement, measured mixture-of-experts behaviour, and real request traces to test prediction outside the simulator. Details and limits: [research/RESEARCH_STATUS.md](research/RESEARCH_STATUS.md).
+
 ## Evidence classes (used in `research/EXPERIMENT_REGISTRY.json`)
 
 | Class | Meaning |
