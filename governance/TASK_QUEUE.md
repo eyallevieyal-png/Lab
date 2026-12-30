@@ -5,7 +5,8 @@ New experiments require user/ChatGPT approval before execution.
 
 | ID | Priority | Task | Status | Approval needed | Dependencies / refs |
 |---|---|---|---|---|---|
-| MF-001 | P1 | E1 Depth-weighted compute-saved admission (CPU sim) | PROPOSED | Yes | audit/2026-12-30/NEXT_EXPERIMENTS.md |
+| MF-001 | P0 | E1 protocol development (E1_PROTOCOL/METRIC_SPEC/BASELINE_VALIDATION/POWER_AND_STATISTICS) | DONE — pending ChatGPT review | Review | ChatGPT directive 2026-12-30; workspace/memory-frontier-e1-2026-12-30/ |
+| MF-001b | P0 | E1 execution (CPU sim) | BLOCKED — awaiting explicit protocol approval | Yes, explicit | MF-001; do not execute before approval |
 | MF-002 | P2 | E2 State-context relaxation gate (CPU sim) | PROPOSED | Yes | NEXT_EXPERIMENTS.md |
 | MF-003 | P2 | E3 Prefetch gate endpoint, matched controls (CPU→T4 smoke) | PROPOSED | Yes | NEXT_EXPERIMENTS.md |
 | MF-004 | P3 | E4 Sketch-aging confirmatory (CPU) | PROPOSED | Yes | NEXT_EXPERIMENTS.md |

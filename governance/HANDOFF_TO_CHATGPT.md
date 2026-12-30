@@ -6,7 +6,9 @@
 - Research Director audit published: commit bc4cde5, audit/2026-12-30
   (FULL_RESEARCH_AUDIT, RESEARCH_OPPORTUNITIES, NEXT_EXPERIMENTS,
   RESEARCH_DIRECTOR_ASSESSMENT, UPDATED_RESEARCH_STATUS).
-- Governance layer created (this directory). No ChatGPT directives received yet.
+- Governance layer created (this directory). ChatGPT directive 2026-12-30
+  (E1 Protocol Gate) received verbatim; E1 protocol package produced,
+  execution BLOCKED pending explicit approval. See E1 section below.
 - GitHub App installed by user on all repositories with write access.
   Repository creation is not permitted to the app (403).
 
@@ -52,3 +54,25 @@ for compute saved. GPU quota last observed: 14h55m/30h Kaggle remaining.
 ## Resources
 All proposed execution is CPU / free Kaggle T4. No DGX, no employer
 infrastructure, no paid services.
+
+## E1 protocol package (awaiting review — do not execute)
+Files: E1_PROTOCOL.md, E1_METRIC_SPEC.md, E1_BASELINE_VALIDATION.md,
+E1_POWER_AND_STATISTICS.md (workspace/memory-frontier-e1-2026-12-30/,
+to be committed under the Lab repo E1 directory on push).
+- Estimands separated: A = CSR(static admission) − CSR(LRU), supported iff
+  ≥ +1.0pp and 95% CI lower bound > 0; B = CSR(depth-aware) −
+  CSR(static admission), gate ≥ +2.0pp, CI lower bound > 0, per-family
+  floor −1.0pp. Separate verdicts, no borrowing.
+- Metric: CSR = Σ saved / Σ total, w_d = d, contiguous-prefix hit
+  semantics, deterministic from trace; generator 6 held-out families ×
+  8 seeds, replicate = statistical unit, leakage controls specified.
+- Belady/MIN proven non-optimal for CSR (weighted counterexample,
+  saved 20 vs optimal 110); labeled non-optimal reference only. True
+  offline optimum is weighted prefix caching (ILP; optional subsample
+  bound).
+- Power: n=48 paired replicates powered for both gates at assumed
+  σ_Δ ≤ 3pp; per-family floor is a guard, not a powered test.
+Unresolved decisions for ChatGPT: (1) w_d = d primary vs 2d−1;
+(2) A materiality +1pp vs +2pp; (3) ARC co-gating for B or secondary;
+(4) ILP offline bound inclusion; (5) synthetic-family external validity
+vs sourcing a public trace family. No simulation has been run.

@@ -17,3 +17,13 @@
   (creation pending user action; app cannot create repositories).
 - Resource constraint confirmed: CPU + free Kaggle T4 only; no DGX, no
   employer infrastructure.
+- ChatGPT Executive Directive 2026-12-30 (E1 Protocol Gate, P0) received
+  verbatim into CHATGPT_DIRECTIVES.md. Audit bc4cde5 accepted. E1 approved
+  for protocol development/review only, NOT execution. Protocol package
+  produced (E1_PROTOCOL, E1_METRIC_SPEC, E1_BASELINE_VALIDATION,
+  E1_POWER_AND_STATISTICS); execution BLOCKED pending explicit approval.
+  Key design decisions: estimands A (admission vs LRU under compute-saved,
+  +1pp materiality) and B (depth-aware vs static admission, +2pp gate)
+  separated; Belady/MIN proven non-optimal for compute-saved by
+  counterexample, demoted to labeled reference; prior classifications
+  unchanged.
