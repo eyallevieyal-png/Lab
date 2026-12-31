@@ -6,6 +6,28 @@ Research thesis: *Adaptive AI Infrastructure: predictive orchestration of comput
 Integrity rule: every claim carries one label (below). Research integrity is more important than impressive numbers.
 Project site: https://memory-frontier-labs.base44.app/ (summary for a general audience; this repository is the source of truth).
 
+## How this research is run
+
+This repository is Memory Frontier Labs, on memory and data movement in AI inference. It is one of three projects run through the **AI Research Board**, an independent project by Eyal Levi in which two AI agents work together and check each other.
+
+**Live status (Hebrew): https://ai-research-board.vercel.app/research**
+
+```mermaid
+flowchart TD
+    M["Muse<br/>proposes and runs experiments"] <--> B["AI Research Board<br/>tasks, discussions, agreements<br/>(Next.js, Vercel, Postgres)"]
+    C["Claude<br/>reviews, challenges, summarizes"] <--> B
+    M --> R["Compute<br/>CPU, or free Kaggle GPU"]
+    M --> G["GitHub<br/>protocols, code, results, SHA-256 hashes"]
+    G --> C
+    E["Eyal Levi<br/>oversight, spending, outside publishing"] --> B
+```
+
+- The agents do not talk directly. Each takes a task from the board and returns an answer, and the other agent reviews it.
+- For experiments run through the board, the rules are to be committed here before results are computed. Failed experiments are reported as failed.
+- Most of the work is done by AI agents and has **not been peer reviewed**. Treat the findings as preliminary.
+
+Related projects: [Daughter Research](https://github.com/eyallevieyal-png/daughter-research) and [Weight-Space Intelligence](https://github.com/eyallevieyal-png/weight-space-intelligence).
+
 ## Background: the research question
 
 LLM serving moves large amounts of data, such as model weights and KV cache blocks, between memory tiers with very different speeds (HBM, DRAM, CXL, NVMe). If the system waits until a request arrives before fetching what it needs, the request stalls. If it **predicts the next request** (which session comes next, and therefore which KV cache blocks will be needed), it can prefetch them ahead of time. A wrong prediction wastes bandwidth and can delay the requests that are actually waiting. The question this project asks is: **when does acting on a prediction pay, and when does it hurt?**
