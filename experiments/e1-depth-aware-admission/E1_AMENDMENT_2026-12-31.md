@@ -53,3 +53,5 @@ held-out trace has been generated under this amendment, and no historical
 result or classification changes. Execution still requires the complete
 protocol, including the open items above and the frozen family parameter
 table, to be agreed and recorded before any held-out data exists.
+
+Power figures above assume n=48 replicates (6 families x 8 seeds); sigma is the pooled within-family SD of the paired difference in pp. If the floor option changes n, figures must be recomputed.
