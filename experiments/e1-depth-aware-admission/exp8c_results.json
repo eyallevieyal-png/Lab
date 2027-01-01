@@ -1,0 +1,287 @@
+{
+ "python_version": "3.12.3",
+ "self_test": [
+  {
+   "paths": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "refresh": true,
+   "counters": {
+    "saved_w": 3,
+    "total_w": 15,
+    "hit_blocks": 2,
+    "total_len": 8,
+    "full_hits": 0,
+    "admissions": 5,
+    "evictions": 2,
+    "already_present": 1
+   }
+  },
+  {
+   "paths": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "refresh": false,
+   "counters": {
+    "saved_w": 3,
+    "total_w": 15,
+    "hit_blocks": 2,
+    "total_len": 8,
+    "full_hits": 0,
+    "admissions": 6,
+    "evictions": 3,
+    "already_present": 0
+   }
+  },
+  {
+   "paths": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "refresh": true,
+   "counters": {
+    "saved_w": 6,
+    "total_w": 15,
+    "hit_blocks": 4,
+    "total_len": 8,
+    "full_hits": 1,
+    "admissions": 4,
+    "evictions": 1,
+    "already_present": 0
+   }
+  },
+  {
+   "paths": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "refresh": false,
+   "counters": {
+    "saved_w": 3,
+    "total_w": 15,
+    "hit_blocks": 2,
+    "total_len": 8,
+    "full_hits": 0,
+    "admissions": 6,
+    "evictions": 3,
+    "already_present": 0
+   }
+  },
+  {
+   "paths": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "refresh": true,
+   "counters": {
+    "saved_w": 0,
+    "total_w": 9,
+    "hit_blocks": 0,
+    "total_len": 5,
+    "full_hits": 0,
+    "admissions": 4,
+    "evictions": 1,
+    "already_present": 1
+   }
+  }
+ ],
+ "seeds": {
+  "3101": {
+   "requests": 200000,
+   "paths_file_sha256": "be90eabb7aa51b59252a671b17fb622e8def6897978f7031a3668aa8345b68dc",
+   "sha256_matches_exp8b_results": true,
+   "counters": {
+    "saved_w": 26687485,
+    "total_w": 175685852,
+    "hit_blocks": 2274596,
+    "total_len": 7581904,
+    "full_hits": 17016,
+    "admissions": 5890842,
+    "evictions": 5886746,
+    "already_present": 2196
+   },
+   "targets": {
+    "saved_w": 26687485,
+    "total_w": 175685852,
+    "hit_blocks": 2274596,
+    "total_len": 7581904,
+    "full_hits": 17016,
+    "admissions": 5890842,
+    "evictions": 5886746,
+    "already_present": 2196
+   },
+   "exact_match": true,
+   "fifo_fault_control": {
+    "saved_w": 22378319,
+    "total_w": 175685852,
+    "hit_blocks": 2115405,
+    "total_len": 7581904,
+    "full_hits": 13123,
+    "admissions": 5999722,
+    "evictions": 5995626,
+    "already_present": 71559
+   },
+   "fifo_misses_saved_w_and_hit_blocks": true,
+   "capacity_4095_no_threshold": {
+    "saved_w": 26684477,
+    "total_w": 175685852,
+    "hit_blocks": 2274478,
+    "total_len": 7581904,
+    "full_hits": 17012,
+    "admissions": 5890959,
+    "evictions": 5886864,
+    "already_present": 2255
+   },
+   "warmup_19999_no_threshold": {
+    "saved_w": 26687530,
+    "total_w": 175686593,
+    "hit_blocks": 2274605,
+    "total_len": 7581942,
+    "full_hits": 17016,
+    "admissions": 5890842,
+    "evictions": 5886746,
+    "already_present": 2196
+   },
+   "warmup_20001_no_threshold": {
+    "saved_w": 26687440,
+    "total_w": 175685072,
+    "hit_blocks": 2274587,
+    "total_len": 7581865,
+    "full_hits": 17016,
+    "admissions": 5890842,
+    "evictions": 5886746,
+    "already_present": 2196
+   },
+   "total_prefix_hits_all_requests_no_threshold": 2530119
+  },
+  "3102": {
+   "requests": 200000,
+   "paths_file_sha256": "5ab3eb8f3c5160db88b8c9d5131d2e90954d8b7b738f1578c0009039f36847ba",
+   "sha256_matches_exp8b_results": true,
+   "counters": {
+    "saved_w": 24577393,
+    "total_w": 172534603,
+    "hit_blocks": 2235834,
+    "total_len": 7517389,
+    "full_hits": 17226,
+    "admissions": 5865566,
+    "evictions": 5861470,
+    "already_present": 1785
+   },
+   "targets": {
+    "saved_w": 24577393,
+    "total_w": 172534603,
+    "hit_blocks": 2235834,
+    "total_len": 7517389,
+    "full_hits": 17226,
+    "admissions": 5865566,
+    "evictions": 5861470,
+    "already_present": 1785
+   },
+   "exact_match": true,
+   "fifo_fault_control": {
+    "saved_w": 20724023,
+    "total_w": 172534603,
+    "hit_blocks": 2083612,
+    "total_len": 7517389,
+    "full_hits": 13177,
+    "admissions": 5964036,
+    "evictions": 5959940,
+    "already_present": 70761
+   },
+   "fifo_misses_saved_w_and_hit_blocks": true,
+   "capacity_4095_no_threshold": {
+    "saved_w": 24574235,
+    "total_w": 172534603,
+    "hit_blocks": 2235716,
+    "total_len": 7517389,
+    "full_hits": 17222,
+    "admissions": 5865668,
+    "evictions": 5861573,
+    "already_present": 1802
+   },
+   "warmup_19999_no_threshold": {
+    "saved_w": 24577448,
+    "total_w": 172535131,
+    "hit_blocks": 2235844,
+    "total_len": 7517421,
+    "full_hits": 17226,
+    "admissions": 5865566,
+    "evictions": 5861470,
+    "already_present": 1785
+   },
+   "warmup_20001_no_threshold": {
+    "saved_w": 24577348,
+    "total_w": 172533973,
+    "hit_blocks": 2235825,
+    "total_len": 7517354,
+    "full_hits": 17226,
+    "admissions": 5865566,
+    "evictions": 5861470,
+    "already_present": 1785
+   },
+   "total_prefix_hits_all_requests_no_threshold": 2480750
+  }
+ },
+ "check1_sha256": true,
+ "check2_exact_counters": true,
+ "check3_fifo_fault_control": true,
+ "verdict": "PASS"
+}
