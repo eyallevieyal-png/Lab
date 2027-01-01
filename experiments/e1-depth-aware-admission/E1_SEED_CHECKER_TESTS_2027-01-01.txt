@@ -1,0 +1,5 @@
+valid list passes: PASS (checker accepted)
+duplicate across two families stops: PASS (checker stopped: B: seed 9001 duplicates A)
+duplicate in top-up reserve stops: PASS (checker stopped: B: seed 9002 duplicates A)
+development seed in list stops: PASS (checker stopped: A: development seed 1101 in reserved list)
+ALL 4 CASES AS EXPECTED
