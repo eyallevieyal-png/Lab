@@ -1,0 +1,2143 @@
+{
+ "experiment": 8,
+ "hypothesis": "6b",
+ "label": "simulator correctness only (slow drift, LogNormal, sketch); no policy comparison, no CSR comparison, no held-out trace",
+ "numpy_version": "1.26.4",
+ "python_version": "3.12.3",
+ "analytic_W_over_C_D3": {
+  "family": "D3",
+  "trunk": 9,
+  "templates": 208,
+  "branch_groups": 15,
+  "expected_length": 41.715383147167735,
+  "analytic_W": 6620.799694610889,
+  "W_over_C": 1.6164061754421115
+ },
+ "traces": [
+  {
+   "family": "D3",
+   "seed": 3101,
+   "trace_hash": "ca503612345ac36780e91f6b3dab45f14926861f302cb6918529393d6e6ddb85",
+   "requests": 200000,
+   "warmup": 20000,
+   "capacity": 4096,
+   "realised_one_hit": 0.649255,
+   "target_one_hit": 0.65,
+   "realised_mean_len": 42.115785,
+   "expected_mean_len": 42.08111497412675,
+   "min_len": 10,
+   "max_len": 64,
+   "replacement_events": 188,
+   "counters": {
+    "lru": {
+     "scored_requests": 180000,
+     "saved_w": 26687485,
+     "total_w": 175685852,
+     "saved_w1_general": 2274596,
+     "hit_blocks": 2274596,
+     "total_len": 7581904,
+     "full_hits": 17016,
+     "admissions": 5890842,
+     "bypasses": 0,
+     "evictions": 5886746,
+     "already_present_suffix": 2196,
+     "accesses": 8423157,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.15190457681248004,
+     "block_hit_rate": 0.3000032709461898,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "static_admission_lru": {
+     "scored_requests": 180000,
+     "saved_w": 36698842,
+     "total_w": 175685852,
+     "saved_w1_general": 2634178,
+     "hit_blocks": 2634178,
+     "total_len": 7581904,
+     "full_hits": 24732,
+     "admissions": 114461,
+     "bypasses": 4984691,
+     "evictions": 110365,
+     "already_present_suffix": 403127,
+     "accesses": 8423157,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.20888900035046648,
+     "block_hit_rate": 0.3474296166240037,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "depth_aware_admission": {
+     "scored_requests": 180000,
+     "saved_w": 21281743,
+     "total_w": 175685852,
+     "saved_w1_general": 2083676,
+     "hit_blocks": 2083676,
+     "total_len": 7581904,
+     "full_hits": 10112,
+     "admissions": 67089,
+     "bypasses": 5186045,
+     "evictions": 62993,
+     "already_present_suffix": 842858,
+     "accesses": 8423157,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.12113521241312021,
+     "block_hit_rate": 0.27482226100462365,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "arc": {
+     "scored_requests": 180000,
+     "saved_w": 53410052,
+     "total_w": 175685852,
+     "saved_w1_general": 3198962,
+     "hit_blocks": 3198962,
+     "total_len": 7581904,
+     "full_hits": 45173,
+     "admissions": 4860347,
+     "bypasses": 0,
+     "evictions": 4856251,
+     "already_present_suffix": 0,
+     "accesses": 8423157,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.30400883959625846,
+     "block_hit_rate": 0.42192066794831484,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "belady_min_reference": {
+     "scored_requests": 180000,
+     "saved_w": 63210779,
+     "total_w": 175685852,
+     "saved_w1_general": 3550462,
+     "hit_blocks": 3550462,
+     "total_len": 7581904,
+     "full_hits": 56163,
+     "admissions": 4481948,
+     "bypasses": 0,
+     "evictions": 4477852,
+     "already_present_suffix": 0,
+     "accesses": 8423157,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.3597943618134942,
+     "block_hit_rate": 0.46828105446864005,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "unlimited": {
+     "scored_requests": 180000,
+     "saved_w": 68883903,
+     "total_w": 175685852,
+     "saved_w1_general": 3750681,
+     "hit_blocks": 3750681,
+     "total_len": 7581904,
+     "full_hits": 62926,
+     "admissions": 0,
+     "bypasses": 0,
+     "evictions": 0,
+     "already_present_suffix": 0,
+     "accesses": 8423157,
+     "max_cache": 4263275,
+     "bound_violations": 0,
+     "distinct_blocks": 4263275,
+     "hit_depth_mismatches": 0,
+     "csr": 0.3920856586676086,
+     "block_hit_rate": 0.4946885373383783,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    }
+   },
+   "orphan_share_report_no_threshold": {
+    "lru": {
+     "snapshots": [
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.0,
+      0.000244140625
+     ],
+     "mean": 0.00023193359375,
+     "final": 0.000244140625,
+     "minimum": 0.0,
+     "maximum": 0.000244140625
+    },
+    "static_admission_lru": {
+     "snapshots": [
+      0.248779296875,
+      0.232177734375,
+      0.2373046875,
+      0.19091796875,
+      0.22607421875,
+      0.1884765625,
+      0.25634765625,
+      0.217529296875,
+      0.262451171875,
+      0.2294921875,
+      0.266357421875,
+      0.256591796875,
+      0.1982421875,
+      0.232421875,
+      0.2265625,
+      0.220458984375,
+      0.230224609375,
+      0.228759765625,
+      0.25634765625,
+      0.2333984375
+     ],
+     "mean": 0.23194580078125,
+     "final": 0.2333984375,
+     "minimum": 0.1884765625,
+     "maximum": 0.266357421875
+    },
+    "depth_aware_admission": {
+     "snapshots": [
+      0.276123046875,
+      0.273681640625,
+      0.272216796875,
+      0.263916015625,
+      0.263671875,
+      0.271728515625,
+      0.2646484375,
+      0.2548828125,
+      0.24853515625,
+      0.265869140625,
+      0.248291015625,
+      0.26123046875,
+      0.279541015625,
+      0.282470703125,
+      0.26123046875,
+      0.26611328125,
+      0.264404296875,
+      0.270751953125,
+      0.288818359375,
+      0.27294921875
+     ],
+     "mean": 0.2675537109375,
+     "final": 0.27294921875,
+     "minimum": 0.248291015625,
+     "maximum": 0.288818359375
+    },
+    "arc": {
+     "snapshots": [
+      0.000732421875,
+      0.000732421875,
+      0.001220703125,
+      0.001220703125,
+      0.001220703125,
+      0.001220703125,
+      0.0009765625,
+      0.0009765625,
+      0.000732421875,
+      0.000732421875,
+      0.00048828125,
+      0.001220703125,
+      0.0009765625,
+      0.0009765625,
+      0.00048828125,
+      0.0009765625,
+      0.001220703125,
+      0.0009765625,
+      0.001708984375,
+      0.000732421875
+     ],
+     "mean": 0.0009765625,
+     "final": 0.000732421875,
+     "minimum": 0.00048828125,
+     "maximum": 0.001708984375
+    },
+    "belady_min_reference": {
+     "snapshots": [
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.00048828125,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.030517578125
+     ],
+     "mean": 0.00177001953125,
+     "final": 0.030517578125,
+     "minimum": 0.000244140625,
+     "maximum": 0.030517578125
+    }
+   },
+   "exp6_subchecks": {
+    "exp6_1_replay_identical": true,
+    "exp6_2_bounds_and_w1": true,
+    "exp6_3_unlimited_hit_depth": true,
+    "exp6_4_length_bounds": true,
+    "exp6_5_one_hit_within_1pp": true,
+    "exp6_6_mean_len_within_0p5": true
+   },
+   "drift_check_2": {
+    "pass_": true,
+    "formula_ok": true,
+    "no_repeat_slots": true,
+    "only_suffix_and_length_change": true,
+    "fresh_suffix_ids": true,
+    "branch_groups_stay": true,
+    "branch_groups": 15,
+    "replaced_slot_count": 188,
+    "replaced_length_changed_count": 176,
+    "epochs": [
+     {
+      "epoch": 1,
+      "expected_slots": [],
+      "changed_slots": [],
+      "match": true
+     },
+     {
+      "epoch": 2,
+      "expected_slots": [
+       3,
+       23,
+       43,
+       63,
+       83,
+       103,
+       123,
+       143,
+       163,
+       183,
+       203
+      ],
+      "changed_slots": [
+       3,
+       23,
+       43,
+       63,
+       83,
+       103,
+       123,
+       143,
+       163,
+       183,
+       203
+      ],
+      "match": true
+     },
+     {
+      "epoch": 3,
+      "expected_slots": [
+       10,
+       30,
+       50,
+       70,
+       90,
+       110,
+       130,
+       150,
+       170,
+       190
+      ],
+      "changed_slots": [
+       10,
+       30,
+       50,
+       70,
+       90,
+       110,
+       130,
+       150,
+       170,
+       190
+      ],
+      "match": true
+     },
+     {
+      "epoch": 4,
+      "expected_slots": [
+       17,
+       37,
+       57,
+       77,
+       97,
+       117,
+       137,
+       157,
+       177,
+       197
+      ],
+      "changed_slots": [
+       17,
+       37,
+       57,
+       77,
+       97,
+       117,
+       137,
+       157,
+       177,
+       197
+      ],
+      "match": true
+     },
+     {
+      "epoch": 5,
+      "expected_slots": [
+       4,
+       24,
+       44,
+       64,
+       84,
+       104,
+       124,
+       144,
+       164,
+       184,
+       204
+      ],
+      "changed_slots": [
+       4,
+       24,
+       44,
+       64,
+       84,
+       104,
+       124,
+       144,
+       164,
+       184,
+       204
+      ],
+      "match": true
+     },
+     {
+      "epoch": 6,
+      "expected_slots": [
+       11,
+       31,
+       51,
+       71,
+       91,
+       111,
+       131,
+       151,
+       171,
+       191
+      ],
+      "changed_slots": [
+       11,
+       31,
+       51,
+       71,
+       91,
+       111,
+       131,
+       151,
+       171,
+       191
+      ],
+      "match": true
+     },
+     {
+      "epoch": 7,
+      "expected_slots": [
+       18,
+       38,
+       58,
+       78,
+       98,
+       118,
+       138,
+       158,
+       178,
+       198
+      ],
+      "changed_slots": [
+       18,
+       38,
+       58,
+       78,
+       98,
+       118,
+       138,
+       158,
+       178,
+       198
+      ],
+      "match": true
+     },
+     {
+      "epoch": 8,
+      "expected_slots": [
+       5,
+       25,
+       45,
+       65,
+       85,
+       105,
+       125,
+       145,
+       165,
+       185,
+       205
+      ],
+      "changed_slots": [
+       5,
+       25,
+       45,
+       65,
+       85,
+       105,
+       125,
+       145,
+       165,
+       185,
+       205
+      ],
+      "match": true
+     },
+     {
+      "epoch": 9,
+      "expected_slots": [
+       12,
+       32,
+       52,
+       72,
+       92,
+       112,
+       132,
+       152,
+       172,
+       192
+      ],
+      "changed_slots": [
+       12,
+       32,
+       52,
+       72,
+       92,
+       112,
+       132,
+       152,
+       172,
+       192
+      ],
+      "match": true
+     },
+     {
+      "epoch": 10,
+      "expected_slots": [
+       19,
+       39,
+       59,
+       79,
+       99,
+       119,
+       139,
+       159,
+       179,
+       199
+      ],
+      "changed_slots": [
+       19,
+       39,
+       59,
+       79,
+       99,
+       119,
+       139,
+       159,
+       179,
+       199
+      ],
+      "match": true
+     },
+     {
+      "epoch": 11,
+      "expected_slots": [
+       6,
+       26,
+       46,
+       66,
+       86,
+       106,
+       126,
+       146,
+       166,
+       186,
+       206
+      ],
+      "changed_slots": [
+       6,
+       26,
+       46,
+       66,
+       86,
+       106,
+       126,
+       146,
+       166,
+       186,
+       206
+      ],
+      "match": true
+     },
+     {
+      "epoch": 12,
+      "expected_slots": [
+       13,
+       33,
+       53,
+       73,
+       93,
+       113,
+       133,
+       153,
+       173,
+       193
+      ],
+      "changed_slots": [
+       13,
+       33,
+       53,
+       73,
+       93,
+       113,
+       133,
+       153,
+       173,
+       193
+      ],
+      "match": true
+     },
+     {
+      "epoch": 13,
+      "expected_slots": [
+       0,
+       20,
+       40,
+       60,
+       80,
+       100,
+       120,
+       140,
+       160,
+       180,
+       200
+      ],
+      "changed_slots": [
+       0,
+       20,
+       40,
+       60,
+       80,
+       100,
+       120,
+       140,
+       160,
+       180,
+       200
+      ],
+      "match": true
+     },
+     {
+      "epoch": 14,
+      "expected_slots": [
+       7,
+       27,
+       47,
+       67,
+       87,
+       107,
+       127,
+       147,
+       167,
+       187,
+       207
+      ],
+      "changed_slots": [
+       7,
+       27,
+       47,
+       67,
+       87,
+       107,
+       127,
+       147,
+       167,
+       187,
+       207
+      ],
+      "match": true
+     },
+     {
+      "epoch": 15,
+      "expected_slots": [
+       14,
+       34,
+       54,
+       74,
+       94,
+       114,
+       134,
+       154,
+       174,
+       194
+      ],
+      "changed_slots": [
+       14,
+       34,
+       54,
+       74,
+       94,
+       114,
+       134,
+       154,
+       174,
+       194
+      ],
+      "match": true
+     },
+     {
+      "epoch": 16,
+      "expected_slots": [
+       1,
+       21,
+       41,
+       61,
+       81,
+       101,
+       121,
+       141,
+       161,
+       181,
+       201
+      ],
+      "changed_slots": [
+       1,
+       21,
+       41,
+       61,
+       81,
+       101,
+       121,
+       141,
+       161,
+       181,
+       201
+      ],
+      "match": true
+     },
+     {
+      "epoch": 17,
+      "expected_slots": [
+       8,
+       28,
+       48,
+       68,
+       88,
+       108,
+       128,
+       148,
+       168,
+       188
+      ],
+      "changed_slots": [
+       8,
+       28,
+       48,
+       68,
+       88,
+       108,
+       128,
+       148,
+       168,
+       188
+      ],
+      "match": true
+     },
+     {
+      "epoch": 18,
+      "expected_slots": [
+       15,
+       35,
+       55,
+       75,
+       95,
+       115,
+       135,
+       155,
+       175,
+       195
+      ],
+      "changed_slots": [
+       15,
+       35,
+       55,
+       75,
+       95,
+       115,
+       135,
+       155,
+       175,
+       195
+      ],
+      "match": true
+     },
+     {
+      "epoch": 19,
+      "expected_slots": [
+       2,
+       22,
+       42,
+       62,
+       82,
+       102,
+       122,
+       142,
+       162,
+       182,
+       202
+      ],
+      "changed_slots": [
+       2,
+       22,
+       42,
+       62,
+       82,
+       102,
+       122,
+       142,
+       162,
+       182,
+       202
+      ],
+      "match": true
+     }
+    ]
+   },
+   "last_block_recurrence_check_6": {
+    "pass_": true,
+    "onehit_requests": 129851,
+    "recurred_last_blocks": 0,
+    "share": 0.0,
+    "threshold": 0.01
+   },
+   "checks": {
+    "1_exp6_checks_1_to_6": true,
+    "2_slow_drift_formula": true,
+    "6_onehit_last_block_recurrence": true,
+    "7_w1_general_equals_hit": true
+   },
+   "pass": true,
+   "runtime_s": {
+    "generation": 0.11939175700013038,
+    "policies": {
+     "lru": 5.809167919999936,
+     "static_admission_lru": 98.79647388099988,
+     "depth_aware_admission": 115.83090609199962,
+     "arc": 31.38920656800019,
+     "belady_min_reference_plus_unlimited": 72.50763439499997
+    },
+    "replay_total": 130.48299708499962,
+    "trace_total": 459.03902547300027
+   }
+  },
+  {
+   "family": "D3",
+   "seed": 3102,
+   "trace_hash": "dd7fd0b8bbddac99719f0d54b87c27786192420919dfbd07e8b95a35620dfd2a",
+   "requests": 200000,
+   "warmup": 20000,
+   "capacity": 4096,
+   "realised_one_hit": 0.649185,
+   "target_one_hit": 0.65,
+   "realised_mean_len": 41.740505,
+   "expected_mean_len": 41.69860931467185,
+   "min_len": 12,
+   "max_len": 64,
+   "replacement_events": 188,
+   "counters": {
+    "lru": {
+     "scored_requests": 180000,
+     "saved_w": 24577393,
+     "total_w": 172534603,
+     "saved_w1_general": 2235834,
+     "hit_blocks": 2235834,
+     "total_len": 7517389,
+     "full_hits": 17226,
+     "admissions": 5865566,
+     "bypasses": 0,
+     "evictions": 5861470,
+     "already_present_suffix": 1785,
+     "accesses": 8348101,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.14244906571002455,
+     "block_hit_rate": 0.2974216180644636,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "static_admission_lru": {
+     "scored_requests": 180000,
+     "saved_w": 32324050,
+     "total_w": 172534603,
+     "saved_w1_general": 2543838,
+     "hit_blocks": 2543838,
+     "total_len": 7517389,
+     "full_hits": 24426,
+     "admissions": 128548,
+     "bypasses": 4985354,
+     "evictions": 124452,
+     "already_present_suffix": 418550,
+     "accesses": 8348101,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.18734821559243975,
+     "block_hit_rate": 0.33839382264240947,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "depth_aware_admission": {
+     "scored_requests": 180000,
+     "saved_w": 19004220,
+     "total_w": 172534603,
+     "saved_w1_general": 2038560,
+     "hit_blocks": 2038560,
+     "total_len": 7517389,
+     "full_hits": 9989,
+     "admissions": 68987,
+     "bypasses": 5188560,
+     "evictions": 64891,
+     "already_present_suffix": 820640,
+     "accesses": 8348101,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.1101472960760225,
+     "block_hit_rate": 0.27117926184211033,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "arc": {
+     "scored_requests": 180000,
+     "saved_w": 50030210,
+     "total_w": 172534603,
+     "saved_w1_general": 3130427,
+     "hit_blocks": 3130427,
+     "total_len": 7517389,
+     "full_hits": 45212,
+     "admissions": 4864679,
+     "bypasses": 0,
+     "evictions": 4860583,
+     "already_present_suffix": 0,
+     "accesses": 8348101,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.28997203534875843,
+     "block_hit_rate": 0.41642477195207006,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "belady_min_reference": {
+     "scored_requests": 180000,
+     "saved_w": 60072935,
+     "total_w": 172534603,
+     "saved_w1_general": 3487521,
+     "hit_blocks": 3487521,
+     "total_len": 7517389,
+     "full_hits": 56261,
+     "admissions": 4481538,
+     "bypasses": 0,
+     "evictions": 4477442,
+     "already_present_suffix": 0,
+     "accesses": 8348101,
+     "max_cache": 4096,
+     "bound_violations": 0,
+     "csr": 0.34817905484153805,
+     "block_hit_rate": 0.46392716939352213,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    },
+    "unlimited": {
+     "scored_requests": 180000,
+     "saved_w": 65770297,
+     "total_w": 172534603,
+     "saved_w1_general": 3687527,
+     "hit_blocks": 3687527,
+     "total_len": 7517389,
+     "full_hits": 62965,
+     "admissions": 0,
+     "bypasses": 0,
+     "evictions": 0,
+     "already_present_suffix": 0,
+     "accesses": 8348101,
+     "max_cache": 4262779,
+     "bound_violations": 0,
+     "distinct_blocks": 4262779,
+     "hit_depth_mismatches": 0,
+     "csr": 0.3812006163192667,
+     "block_hit_rate": 0.49053294967175437,
+     "w1_general_equals_hit": true,
+     "bounds_ok": true
+    }
+   },
+   "orphan_share_report_no_threshold": {
+    "lru": {
+     "snapshots": [
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.0,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625
+     ],
+     "mean": 0.00023193359375,
+     "final": 0.000244140625,
+     "minimum": 0.0,
+     "maximum": 0.000244140625
+    },
+    "static_admission_lru": {
+     "snapshots": [
+      0.219482421875,
+      0.245849609375,
+      0.257568359375,
+      0.233154296875,
+      0.22265625,
+      0.270263671875,
+      0.234375,
+      0.231201171875,
+      0.22998046875,
+      0.24462890625,
+      0.226806640625,
+      0.29248046875,
+      0.228515625,
+      0.2490234375,
+      0.267333984375,
+      0.250244140625,
+      0.294189453125,
+      0.22900390625,
+      0.20849609375,
+      0.254150390625
+     ],
+     "mean": 0.24447021484375,
+     "final": 0.254150390625,
+     "minimum": 0.20849609375,
+     "maximum": 0.294189453125
+    },
+    "depth_aware_admission": {
+     "snapshots": [
+      0.29296875,
+      0.2783203125,
+      0.2744140625,
+      0.26611328125,
+      0.255126953125,
+      0.26220703125,
+      0.271240234375,
+      0.263916015625,
+      0.2734375,
+      0.28955078125,
+      0.27880859375,
+      0.283447265625,
+      0.2802734375,
+      0.274169921875,
+      0.264404296875,
+      0.2666015625,
+      0.2568359375,
+      0.26025390625,
+      0.272705078125,
+      0.270751953125
+     ],
+     "mean": 0.27177734375,
+     "final": 0.270751953125,
+     "minimum": 0.255126953125,
+     "maximum": 0.29296875
+    },
+    "arc": {
+     "snapshots": [
+      0.001708984375,
+      0.000732421875,
+      0.001220703125,
+      0.001708984375,
+      0.0009765625,
+      0.001220703125,
+      0.00146484375,
+      0.000732421875,
+      0.000244140625,
+      0.00048828125,
+      0.0009765625,
+      0.000732421875,
+      0.0009765625,
+      0.001220703125,
+      0.001220703125,
+      0.001220703125,
+      0.001220703125,
+      0.001220703125,
+      0.000732421875,
+      0.000732421875
+     ],
+     "mean": 0.00103759765625,
+     "final": 0.000732421875,
+     "minimum": 0.000244140625,
+     "maximum": 0.001708984375
+    },
+    "belady_min_reference": {
+     "snapshots": [
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.00048828125,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.00048828125,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000244140625,
+      0.000732421875
+     ],
+     "mean": 0.00029296875,
+     "final": 0.000732421875,
+     "minimum": 0.000244140625,
+     "maximum": 0.000732421875
+    }
+   },
+   "exp6_subchecks": {
+    "exp6_1_replay_identical": true,
+    "exp6_2_bounds_and_w1": true,
+    "exp6_3_unlimited_hit_depth": true,
+    "exp6_4_length_bounds": true,
+    "exp6_5_one_hit_within_1pp": true,
+    "exp6_6_mean_len_within_0p5": true
+   },
+   "drift_check_2": {
+    "pass_": true,
+    "formula_ok": true,
+    "no_repeat_slots": true,
+    "only_suffix_and_length_change": true,
+    "fresh_suffix_ids": true,
+    "branch_groups_stay": true,
+    "branch_groups": 15,
+    "replaced_slot_count": 188,
+    "replaced_length_changed_count": 182,
+    "epochs": [
+     {
+      "epoch": 1,
+      "expected_slots": [],
+      "changed_slots": [],
+      "match": true
+     },
+     {
+      "epoch": 2,
+      "expected_slots": [
+       3,
+       23,
+       43,
+       63,
+       83,
+       103,
+       123,
+       143,
+       163,
+       183,
+       203
+      ],
+      "changed_slots": [
+       3,
+       23,
+       43,
+       63,
+       83,
+       103,
+       123,
+       143,
+       163,
+       183,
+       203
+      ],
+      "match": true
+     },
+     {
+      "epoch": 3,
+      "expected_slots": [
+       10,
+       30,
+       50,
+       70,
+       90,
+       110,
+       130,
+       150,
+       170,
+       190
+      ],
+      "changed_slots": [
+       10,
+       30,
+       50,
+       70,
+       90,
+       110,
+       130,
+       150,
+       170,
+       190
+      ],
+      "match": true
+     },
+     {
+      "epoch": 4,
+      "expected_slots": [
+       17,
+       37,
+       57,
+       77,
+       97,
+       117,
+       137,
+       157,
+       177,
+       197
+      ],
+      "changed_slots": [
+       17,
+       37,
+       57,
+       77,
+       97,
+       117,
+       137,
+       157,
+       177,
+       197
+      ],
+      "match": true
+     },
+     {
+      "epoch": 5,
+      "expected_slots": [
+       4,
+       24,
+       44,
+       64,
+       84,
+       104,
+       124,
+       144,
+       164,
+       184,
+       204
+      ],
+      "changed_slots": [
+       4,
+       24,
+       44,
+       64,
+       84,
+       104,
+       124,
+       144,
+       164,
+       184,
+       204
+      ],
+      "match": true
+     },
+     {
+      "epoch": 6,
+      "expected_slots": [
+       11,
+       31,
+       51,
+       71,
+       91,
+       111,
+       131,
+       151,
+       171,
+       191
+      ],
+      "changed_slots": [
+       11,
+       31,
+       51,
+       71,
+       91,
+       111,
+       131,
+       151,
+       171,
+       191
+      ],
+      "match": true
+     },
+     {
+      "epoch": 7,
+      "expected_slots": [
+       18,
+       38,
+       58,
+       78,
+       98,
+       118,
+       138,
+       158,
+       178,
+       198
+      ],
+      "changed_slots": [
+       18,
+       38,
+       58,
+       78,
+       98,
+       118,
+       138,
+       158,
+       178,
+       198
+      ],
+      "match": true
+     },
+     {
+      "epoch": 8,
+      "expected_slots": [
+       5,
+       25,
+       45,
+       65,
+       85,
+       105,
+       125,
+       145,
+       165,
+       185,
+       205
+      ],
+      "changed_slots": [
+       5,
+       25,
+       45,
+       65,
+       85,
+       105,
+       125,
+       145,
+       165,
+       185,
+       205
+      ],
+      "match": true
+     },
+     {
+      "epoch": 9,
+      "expected_slots": [
+       12,
+       32,
+       52,
+       72,
+       92,
+       112,
+       132,
+       152,
+       172,
+       192
+      ],
+      "changed_slots": [
+       12,
+       32,
+       52,
+       72,
+       92,
+       112,
+       132,
+       152,
+       172,
+       192
+      ],
+      "match": true
+     },
+     {
+      "epoch": 10,
+      "expected_slots": [
+       19,
+       39,
+       59,
+       79,
+       99,
+       119,
+       139,
+       159,
+       179,
+       199
+      ],
+      "changed_slots": [
+       19,
+       39,
+       59,
+       79,
+       99,
+       119,
+       139,
+       159,
+       179,
+       199
+      ],
+      "match": true
+     },
+     {
+      "epoch": 11,
+      "expected_slots": [
+       6,
+       26,
+       46,
+       66,
+       86,
+       106,
+       126,
+       146,
+       166,
+       186,
+       206
+      ],
+      "changed_slots": [
+       6,
+       26,
+       46,
+       66,
+       86,
+       106,
+       126,
+       146,
+       166,
+       186,
+       206
+      ],
+      "match": true
+     },
+     {
+      "epoch": 12,
+      "expected_slots": [
+       13,
+       33,
+       53,
+       73,
+       93,
+       113,
+       133,
+       153,
+       173,
+       193
+      ],
+      "changed_slots": [
+       13,
+       33,
+       53,
+       73,
+       93,
+       113,
+       133,
+       153,
+       173,
+       193
+      ],
+      "match": true
+     },
+     {
+      "epoch": 13,
+      "expected_slots": [
+       0,
+       20,
+       40,
+       60,
+       80,
+       100,
+       120,
+       140,
+       160,
+       180,
+       200
+      ],
+      "changed_slots": [
+       0,
+       20,
+       40,
+       60,
+       80,
+       100,
+       120,
+       140,
+       160,
+       180,
+       200
+      ],
+      "match": true
+     },
+     {
+      "epoch": 14,
+      "expected_slots": [
+       7,
+       27,
+       47,
+       67,
+       87,
+       107,
+       127,
+       147,
+       167,
+       187,
+       207
+      ],
+      "changed_slots": [
+       7,
+       27,
+       47,
+       67,
+       87,
+       107,
+       127,
+       147,
+       167,
+       187,
+       207
+      ],
+      "match": true
+     },
+     {
+      "epoch": 15,
+      "expected_slots": [
+       14,
+       34,
+       54,
+       74,
+       94,
+       114,
+       134,
+       154,
+       174,
+       194
+      ],
+      "changed_slots": [
+       14,
+       34,
+       54,
+       74,
+       94,
+       114,
+       134,
+       154,
+       174,
+       194
+      ],
+      "match": true
+     },
+     {
+      "epoch": 16,
+      "expected_slots": [
+       1,
+       21,
+       41,
+       61,
+       81,
+       101,
+       121,
+       141,
+       161,
+       181,
+       201
+      ],
+      "changed_slots": [
+       1,
+       21,
+       41,
+       61,
+       81,
+       101,
+       121,
+       141,
+       161,
+       181,
+       201
+      ],
+      "match": true
+     },
+     {
+      "epoch": 17,
+      "expected_slots": [
+       8,
+       28,
+       48,
+       68,
+       88,
+       108,
+       128,
+       148,
+       168,
+       188
+      ],
+      "changed_slots": [
+       8,
+       28,
+       48,
+       68,
+       88,
+       108,
+       128,
+       148,
+       168,
+       188
+      ],
+      "match": true
+     },
+     {
+      "epoch": 18,
+      "expected_slots": [
+       15,
+       35,
+       55,
+       75,
+       95,
+       115,
+       135,
+       155,
+       175,
+       195
+      ],
+      "changed_slots": [
+       15,
+       35,
+       55,
+       75,
+       95,
+       115,
+       135,
+       155,
+       175,
+       195
+      ],
+      "match": true
+     },
+     {
+      "epoch": 19,
+      "expected_slots": [
+       2,
+       22,
+       42,
+       62,
+       82,
+       102,
+       122,
+       142,
+       162,
+       182,
+       202
+      ],
+      "changed_slots": [
+       2,
+       22,
+       42,
+       62,
+       82,
+       102,
+       122,
+       142,
+       162,
+       182,
+       202
+      ],
+      "match": true
+     }
+    ]
+   },
+   "last_block_recurrence_check_6": {
+    "pass_": true,
+    "onehit_requests": 129837,
+    "recurred_last_blocks": 0,
+    "share": 0.0,
+    "threshold": 0.01
+   },
+   "checks": {
+    "1_exp6_checks_1_to_6": true,
+    "2_slow_drift_formula": true,
+    "6_onehit_last_block_recurrence": true,
+    "7_w1_general_equals_hit": true
+   },
+   "pass": true,
+   "runtime_s": {
+    "generation": 0.10352128300019103,
+    "policies": {
+     "lru": 4.1556402219998745,
+     "static_admission_lru": 22.141679633999956,
+     "depth_aware_admission": 23.301573754999936,
+     "arc": 7.7512818889999835,
+     "belady_min_reference_plus_unlimited": 19.869091989000026
+    },
+    "replay_total": 75.14750931700019,
+    "trace_total": 153.77830926700017
+   }
+  }
+ ],
+ "check_3_sketch_collisions": {
+  "width": 4096,
+  "ids": 65536,
+  "pairs": [
+   {
+    "row_a": 0,
+    "row_b": 1,
+    "pairs_row_a": 524495,
+    "pairs_both": 143,
+    "conditional_share": 0.0002726432091821657,
+    "ratio_to_1_over_width": 1.1167465848101508,
+    "within": true
+   },
+   {
+    "row_a": 0,
+    "row_b": 2,
+    "pairs_row_a": 524495,
+    "pairs_both": 148,
+    "conditional_share": 0.0002821761885241995,
+    "ratio_to_1_over_width": 1.155793668195121,
+    "within": true
+   },
+   {
+    "row_a": 0,
+    "row_b": 3,
+    "pairs_row_a": 524495,
+    "pairs_both": 128,
+    "conditional_share": 0.0002440442711560644,
+    "ratio_to_1_over_width": 0.9996053346552398,
+    "within": true
+   },
+   {
+    "row_a": 1,
+    "row_b": 0,
+    "pairs_row_a": 524586,
+    "pairs_both": 143,
+    "conditional_share": 0.00027259591373006523,
+    "ratio_to_1_over_width": 1.1165528626383472,
+    "within": true
+   },
+   {
+    "row_a": 1,
+    "row_b": 2,
+    "pairs_row_a": 524586,
+    "pairs_both": 126,
+    "conditional_share": 0.00024018940650341413,
+    "ratio_to_1_over_width": 0.9838158090379843,
+    "within": true
+   },
+   {
+    "row_a": 1,
+    "row_b": 3,
+    "pairs_row_a": 524586,
+    "pairs_both": 126,
+    "conditional_share": 0.00024018940650341413,
+    "ratio_to_1_over_width": 0.9838158090379843,
+    "within": true
+   },
+   {
+    "row_a": 2,
+    "row_b": 0,
+    "pairs_row_a": 524105,
+    "pairs_both": 148,
+    "conditional_share": 0.0002823861630780092,
+    "ratio_to_1_over_width": 1.1566537239675256,
+    "within": true
+   },
+   {
+    "row_a": 2,
+    "row_b": 1,
+    "pairs_row_a": 524105,
+    "pairs_both": 126,
+    "conditional_share": 0.00024040984153938619,
+    "ratio_to_1_over_width": 0.9847187109453258,
+    "within": true
+   },
+   {
+    "row_a": 2,
+    "row_b": 3,
+    "pairs_row_a": 524105,
+    "pairs_both": 121,
+    "conditional_share": 0.00023086976846242643,
+    "ratio_to_1_over_width": 0.9456425716220986,
+    "within": true
+   },
+   {
+    "row_a": 3,
+    "row_b": 0,
+    "pairs_row_a": 523398,
+    "pairs_both": 128,
+    "conditional_share": 0.0002445557682681248,
+    "ratio_to_1_over_width": 1.0017004268262393,
+    "within": true
+   },
+   {
+    "row_a": 3,
+    "row_b": 1,
+    "pairs_row_a": 523398,
+    "pairs_both": 126,
+    "conditional_share": 0.00024073458438893537,
+    "ratio_to_1_over_width": 0.9860488576570793,
+    "within": true
+   },
+   {
+    "row_a": 3,
+    "row_b": 2,
+    "pairs_row_a": 523398,
+    "pairs_both": 121,
+    "conditional_share": 0.00023118162469096175,
+    "ratio_to_1_over_width": 0.9469199347341793,
+    "within": true
+   }
+  ],
+  "id_composition": {
+   "pool_size": 4263275,
+   "recurring_pool": 12422,
+   "onehit_pool": 4250853,
+   "selected": 65536,
+   "distinct_selected": 65536,
+   "selected_recurring": 191,
+   "selected_onehit": 65345,
+   "selected_onehit_unique_above_2pow24": 12096
+  },
+  "trace_hash": "ca503612345ac36780e91f6b3dab45f14926861f302cb6918529393d6e6ddb85",
+  "pass": true
+ },
+ "check_4_sketch_no_underestimate": {
+  "width": 4096,
+  "halving": "off",
+  "streams": [
+   {
+    "stream": "D1_seed1101",
+    "accesses": 20139,
+    "distinct": 3143,
+    "violations": 0,
+    "min_estimate_minus_exact": 0,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "accesses": 103651,
+    "distinct": 65962,
+    "violations": 0,
+    "min_estimate_minus_exact": 3,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "accesses": 84660,
+    "distinct": 48297,
+    "violations": 0,
+    "min_estimate_minus_exact": 0,
+    "within": true
+   }
+  ],
+  "pass": true,
+  "stream_trace_hashes": {
+   "D1_seed1101": "3422146e474598ca6e73510d1b0c0b7d86c94575081328947e1ec5206e3b6a36",
+   "D2_seed2101": "7cce012388879a3c345b49f1a97dce06d21506119e98861b2a1eda9d10af5942",
+   "D3_seed3101": "ca503612345ac36780e91f6b3dab45f14926861f302cb6918529393d6e6ddb85"
+  }
+ },
+ "check_5_small_equivalence": {
+  "combinations": [
+   {
+    "stream": "D1_seed1101",
+    "capacity": 16,
+    "policy": "lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D1_seed1101",
+    "capacity": 16,
+    "policy": "static_admission_lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D1_seed1101",
+    "capacity": 16,
+    "policy": "depth_aware_admission",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D1_seed1101",
+    "capacity": 16,
+    "policy": "arc",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D1_seed1101",
+    "capacity": 64,
+    "policy": "lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D1_seed1101",
+    "capacity": 64,
+    "policy": "static_admission_lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D1_seed1101",
+    "capacity": 64,
+    "policy": "depth_aware_admission",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D1_seed1101",
+    "capacity": 64,
+    "policy": "arc",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 16,
+    "policy": "lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 16,
+    "policy": "static_admission_lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 16,
+    "policy": "depth_aware_admission",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 16,
+    "policy": "arc",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 64,
+    "policy": "lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 64,
+    "policy": "static_admission_lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 64,
+    "policy": "depth_aware_admission",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D2_seed2101",
+    "capacity": 64,
+    "policy": "arc",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 16,
+    "policy": "lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 16,
+    "policy": "static_admission_lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 16,
+    "policy": "depth_aware_admission",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 16,
+    "policy": "arc",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 64,
+    "policy": "lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 64,
+    "policy": "static_admission_lru",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 64,
+    "policy": "depth_aware_admission",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   },
+   {
+    "stream": "D3_seed3101",
+    "capacity": 64,
+    "policy": "arc",
+    "requests": 2000,
+    "hit_depth_mismatches": 0,
+    "counters_exactly_equal": true,
+    "within": true
+   }
+  ],
+  "pass": true,
+  "stream_trace_hashes": {
+   "D1_seed1101": "3422146e474598ca6e73510d1b0c0b7d86c94575081328947e1ec5206e3b6a36",
+   "D2_seed2101": "7cce012388879a3c345b49f1a97dce06d21506119e98861b2a1eda9d10af5942",
+   "D3_seed3101": "ca503612345ac36780e91f6b3dab45f14926861f302cb6918529393d6e6ddb85"
+  }
+ },
+ "shadow_report_no_threshold": {
+  "family": "D2",
+  "seed": 2101,
+  "trace_hash": "7cce012388879a3c345b49f1a97dce06d21506119e98861b2a1eda9d10af5942",
+  "capacity": 4096,
+  "policy": "static_admission_lru",
+  "decisions": {
+   "decisions": 6482552,
+   "new_admit": 51118,
+   "new_bypass": 6431434,
+   "old_would_admit": 3794010,
+   "old_would_bypass": 2688542,
+   "differ": 3787846,
+   "new_admit_old_bypass": 22477,
+   "new_bypass_old_admit": 3765369,
+   "differ_share": 0.5843140170722888
+  }
+ },
+ "checks_summary": {
+  "1_exp6_checks_1_to_6_D3": true,
+  "2_slow_drift_formula_D3": true,
+  "3_sketch_row_pair_collisions": true,
+  "4_sketch_no_underestimate_halving_off": true,
+  "5_small_equivalence": true,
+  "6_onehit_last_block_recurrence_D3": true,
+  "7_w1_general_equals_hit_D3": true
+ },
+ "pass": true,
+ "runtime_s_total": 673.6829784029999
+}
