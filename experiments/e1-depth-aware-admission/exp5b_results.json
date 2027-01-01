@@ -1,0 +1,231 @@
+{
+ "experiment": "9 (Exp5b)",
+ "label": "new synthetic design analysis, synthetic only, not E1 evidence",
+ "protocol": "EXP5B_FLOOR_RULE_PROTOCOL.md",
+ "protocol_commit_sha": "93861f722f583c5d85bb6add7b3339385d2000d1",
+ "branch": "muse/exp-9",
+ "repo": "eyallevieyal-png/Lab",
+ "protocol_sha256": "b17e1ed2fabc44eb3ec10ca5ad0db68f72c3250ae565b20f4ffe4abd4d8ae1b8",
+ "script_sha256": "564b820e76a128b02d1d7e5189d1659f2f2a501680448f25f494b9d6532c1ffa",
+ "master_seed": 20270101,
+ "reps_per_cell": 200000,
+ "cells": 864,
+ "runtime_seconds": 404.9062488079071,
+ "numpy_version": "1.26.4",
+ "decision_summary": {
+  "rules": {
+   "a_stein_0.85pct": {
+    "skew_tolerance": 0.05,
+    "harm-1.5_detection_normal_uncapped_min": 0.888355,
+    "candidate": false
+   },
+   "b_stein_0.4pct": {
+    "skew_tolerance": 0.5,
+    "harm-1.5_detection_normal_uncapped_min": 0.913235,
+    "candidate": true
+   },
+   "c_stein_0.85pct_johnson": {
+    "skew_tolerance": 0.25,
+    "harm-1.5_detection_normal_uncapped_min": 0.876365,
+    "candidate": false
+   }
+  },
+  "hypothesis_a_exceeds_5.2pct_at_skew0.25": true,
+  "rule_a_max_joint_false_at_skew0.25": 0.059885,
+  "sanity_rule_a_harm-2_detection_normal_uncapped": [
+   {
+    "m": 24,
+    "sd_pp": 2.0,
+    "detection": 0.995215,
+    "mc_se": 0.00015430657430906888,
+    "at_least_99.15pct_within_mc_se": true
+   },
+   {
+    "m": 24,
+    "sd_pp": 3.0,
+    "detection": 0.99175,
+    "mc_se": 0.0002022614335457946,
+    "at_least_99.15pct_within_mc_se": true
+   },
+   {
+    "m": 24,
+    "sd_pp": 4.0,
+    "detection": 0.991575,
+    "mc_se": 0.00020437733943615198,
+    "at_least_99.15pct_within_mc_se": true
+   },
+   {
+    "m": 52,
+    "sd_pp": 2.0,
+    "detection": 0.999775,
+    "mc_se": 3.353724608551146e-05,
+    "at_least_99.15pct_within_mc_se": true
+   },
+   {
+    "m": 52,
+    "sd_pp": 3.0,
+    "detection": 0.993515,
+    "mc_se": 0.00017948460623407183,
+    "at_least_99.15pct_within_mc_se": true
+   },
+   {
+    "m": 52,
+    "sd_pp": 4.0,
+    "detection": 0.99143,
+    "mc_se": 0.00020611350149856713,
+    "at_least_99.15pct_within_mc_se": true
+   }
+  ],
+  "candidates": [
+   "b_stein_0.4pct"
+  ],
+  "verdict": "candidate rule(s): b_stein_0.4pct; any 5% claim remains conditional on skewness at or below the measured tolerance, tested m/SD range, and no binding cap"
+ },
+ "independent_audit_max_joint_false_by_skew_and_detection": {
+  "a_stein_0.85pct": {
+   "tol": 0.05,
+   "maxby": {
+    "0": 0.049145,
+    "0.05": 0.051745,
+    "0.1": 0.05257,
+    "0.15": 0.054955,
+    "0.25": 0.059885,
+    "0.5": 0.07502,
+    "1": 0.10949
+   },
+   "det_min": 0.888355,
+   "det_cells": [
+    [
+     24,
+     2.0,
+     0.90591
+    ],
+    [
+     24,
+     3.0,
+     0.89487
+    ],
+    [
+     24,
+     4.0,
+     0.89489
+    ],
+    [
+     52,
+     2.0,
+     0.9636
+    ],
+    [
+     52,
+     3.0,
+     0.895565
+    ],
+    [
+     52,
+     4.0,
+     0.888355
+    ]
+   ],
+   "candidate": false
+  },
+  "b_stein_0.4pct": {
+   "tol": 0.5,
+   "maxby": {
+    "0": 0.02297,
+    "0.05": 0.024785,
+    "0.1": 0.02532,
+    "0.15": 0.02663,
+    "0.25": 0.030055,
+    "0.5": 0.03856,
+    "1": 0.064575
+   },
+   "det_min": 0.913235,
+   "det_cells": [
+    [
+     24,
+     2.0,
+     0.92438
+    ],
+    [
+     24,
+     3.0,
+     0.92032
+    ],
+    [
+     24,
+     4.0,
+     0.92044
+    ],
+    [
+     52,
+     2.0,
+     0.96363
+    ],
+    [
+     52,
+     3.0,
+     0.914315
+    ],
+    [
+     52,
+     4.0,
+     0.913235
+    ]
+   ],
+   "candidate": true
+  },
+  "c_stein_0.85pct_johnson": {
+   "tol": 0.25,
+   "maxby": {
+    "0": 0.04316,
+    "0.05": 0.045005,
+    "0.1": 0.044985,
+    "0.15": 0.046735,
+    "0.25": 0.04822,
+    "0.5": 0.058205,
+    "1": 0.08252
+   },
+   "det_min": 0.876365,
+   "det_cells": [
+    [
+     24,
+     2.0,
+     0.896065
+    ],
+    [
+     24,
+     3.0,
+     0.879915
+    ],
+    [
+     24,
+     4.0,
+     0.876365
+    ],
+    [
+     52,
+     2.0,
+     0.9636
+    ],
+    [
+     52,
+     3.0,
+     0.891655
+    ],
+    [
+     52,
+     4.0,
+     0.87918
+    ]
+   ],
+   "candidate": false
+  }
+ },
+ "full_raw_results": {
+  "note": "Full 864-cell raw JSON (493024 bytes) exceeds the 140k-char upload limit; this file is the summary+hash manifest. Reproduce exactly with the committed script/seed at protocol_commit_sha; verify sha256 below.",
+  "bytes": 493024,
+  "sha256": "c3ed314b04afd28113aa646dda6856163916f2875179b746c83c10b4e3ce1f2d",
+  "cells": 864
+ },
+ "reproduce": "git checkout 93861f722f583c5d85bb6add7b3339385d2000d1 -- experiments/e1-depth-aware-admission/EXP5B_FLOOR_RULE_PROTOCOL.md experiments/e1-depth-aware-admission/exp5b_floor_rule.py && cd experiments/e1-depth-aware-admission && python3 exp5b_floor_rule.py --out exp5b_results_raw.json  # sha256 must equal c3ed314b04afd28113aa646dda6856163916f2875179b746c83c10b4e3ce1f2d (runtime_seconds field may differ)"
+}
