@@ -1,0 +1,14 @@
+{
+ "recorded_at": "2027-01-01T23:51:59.144392+00:00",
+ "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+ "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "jobs": 4,
+ "gpu": "none",
+ "cost_usd": 0,
+ "EXP6B_SIMULATOR_set": false,
+ "protocol_commit": "e03ef6144ba9f7c2cb660b8e621e2a57cbda29f9",
+ "simulator_sha256": "0334a9fd4ebf53d67cd55127e52aae2b3fdfc7e9417c180a15ba16c719c1da20",
+ "stage_a_py_sha256": "dde864dedeada4c4c317b9749db8408df9960de42eedfb7343d701dc35886103",
+ "protocol_sha256": "c89f9dfdb797dff0ac53362bc3ed7c860a0decc6abaa61324b1dd974efcaf28c"
+}
