@@ -1,0 +1,19 @@
+{
+ "checks": {
+  "gates_pass": true,
+  "capacity_4096": true,
+  "trace_count_24": true,
+  "cells_and_seeds_exact": true,
+  "d3_replacement_events": true,
+  "d2_replacement_events": true,
+  "counters_bounds_w1_scored": true,
+  "same_trace_fields_equal": true,
+  "unlimited_ceiling": true,
+  "drift_pairing_snapshots": {
+   "D2": true,
+   "D3": true
+  }
+ },
+ "verdict": "VALID",
+ "drift_comparison_void": false
+}
